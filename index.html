@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Hair Salon | Ahmedabad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* LOGO */
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .circle-logo {
+            width: 50px; height: 50px; border: 2px solid var(--gold);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-family: 'Playfair Display', serif;
+            font-size: 24px; color: var(--gold); font-weight: bold;
+        }
+
+        nav {
+            padding: 20px 5%; display: flex; justify-content: space-between;
+            align-items: center; background: rgba(26, 26, 26, 0.95);
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #333;
+        }
+
+        .nav-links a { color: var(--light); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+
+        header {
+            height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1600') center/cover;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); }
+
+        .btn {
+            display: inline-block; padding: 12px 30px; background: var(--gold);
+            color: var(--dark); text-decoration: none; font-weight: 600;
+            border-radius: 5px; margin: 10px; cursor: pointer; border: none;
+        }
+
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-insta { background: #E1306C; color: white; }
+
+        section { padding: 60px 10%; text-align: center; }
+
+        /* REVIEW STYLES */
+        .review-input-area { max-width: 600px; margin: 0 auto 40px auto; }
+        textarea {
+            width: 100%; padding: 15px; border-radius: 5px;
+            background: #222; color: white; border: 1px solid var(--gold);
+            margin-bottom: 10px; font-family: inherit;
+        }
+
+        #reviewsDisplay {
+            max-width: 800px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; text-align: left;
+        }
+
+        .review-card {
+            background: #222; padding: 20px; border-left: 4px solid var(--gold);
+            border-radius: 5px; animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer { padding: 40px; background: #111; text-align: center; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <div class="circle-logo">R</div>
+            <span style="font-family: 'Playfair Display'; font-size: 1.5rem;">ROYAL HAIR SALON</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about">Contact</a>
+            <a href="#booking">Booking</a>
+            <a href="#reviews">Reviews</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Royal Hair Salon</h1>
+        <p>Luxury Unisex Grooming</p>
+        <div style="margin-top: 20px;">
+            <a href="https://wa.me/919662394141" target="_blank" class="btn btn-whatsapp">WhatsApp Us</a>
+            <a href="https://instagram.com/royal_hairline" target="_blank" class="btn btn-insta">Instagram</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 style="color: var(--gold);">Our Location</h2>
+        <p>FF - 4,5 Radha Mandir Tower, Maninager, Ahmedabad</p>
+        <button onclick="openMap()" class="btn">Open Google Maps</button>
+    </section>
+
+    <section id="booking" style="background: #1e1e1e;">
+        <h2 style="color: var(--gold);">Book an Appointment</h2>
+        <p>Call us directly to secure your slot:</p>
+        <p style="font-size: 1.8rem; color: var(--gold); margin: 15px 0;">+91 9662394141</p>
+        <a href="tel:9662394141" class="btn">Call Now</a>
+    </section>
+
+    <section id="reviews">
+        <h2 style="color: var(--gold); margin-bottom: 20px;">Customer Reviews</h2>
+        
+        <div class="review-input-area">
+            <textarea id="reviewInput" rows="3" placeholder="Write your luxury experience here..."></textarea>
+            <button class="btn" onclick="addReview()">Post Review</button>
+        </div>
+
+        <div id="reviewsDisplay">
+            </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Royal Hair Salon. FF-4,5 Radha Mandir Tower, Ahmedabad.</p>
+    </footer>
+
+    <script>
+        // Redirect Logic
+        function openMap() {
+            const addr = "FF - 4,5 radha Mandir tower , opp.hirabhai tower, maninager, Ahmedabad, Gujarat 380008";
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`, '_blank');
+        }
+
+        // BACKEND LOGIC (LocalStorage)
+        
+        // 1. Load reviews from memory when page opens
+        document.addEventListener('DOMContentLoaded', displayReviews);
+
+        function addReview() {
+            const input = document.getElementById('reviewInput');
+            const reviewText = input.value.trim();
+
+            if (reviewText === "") {
+                alert("Please write a review before posting.");
+                return;
+            }
+
+            // Get existing reviews or start a new list
+            const existingReviews = JSON.parse(localStorage.getItem('salonReviews')) || [];
+            
+            // Create a review object with a date
+            const newReview = {
+                text: reviewText,
+                date: new Date().toLocaleDateString()
+            };
+
+            // Save to the list and update LocalStorage
+            existingReviews.unshift(newReview); // Adds new review to the top
+            localStorage.setItem('salonReviews', JSON.stringify(existingReviews));
+
+            // Clear input and refresh the display
+            input.value = "";
+            displayReviews();
+        }
+
+        function displayReviews() {
+            const container = document.getElementById('reviewsDisplay');
+            const reviews = JSON.parse(localStorage.getItem('salonReviews')) || [];
+
+            // Clear the display first
+            container.innerHTML = "";
+
+            if (reviews.length === 0) {
+                container.innerHTML = "<p style='grid-column: 1/-1; text-align: center; opacity: 0.5;'>No reviews yet. Be the first!</p>";
+                return;
+            }
+
+            // Create HTML for each review
+            reviews.forEach(rev => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <p style="font-size: 0.9rem; margin-bottom: 10px;">"${rev.text}"</p>
+                    <small style="color: var(--gold); font-size: 0.7rem;">Verified Guest • ${rev.date}</small>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
